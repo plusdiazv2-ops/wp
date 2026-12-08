@@ -133,7 +133,15 @@ frecuentes. Nunca escribe en la agenda. Permitido por la política de Meta de
   Enviar en grupos pequeños y cuidar la calidad del número.
 - 🔜 **Lista de espera** cuando un día está lleno (sin depender del formulario bloqueado).
 - 🔜 Pedir reseña en Google después del corte.
-- 🔜 Botón de reservar en el perfil de Google.
+- ⏳ **Perfil de Negocio de Google** — creado el 8 dic 2026 en la cuenta esdege021@gmail.com:
+  «Exclusive Barber», Barbería, Calle 48E con Carrera 1, San Sebastián, Manizales
+  (pin en el punto exacto, junto a la glorieta), tel. 314 692 6477 (Bolón), chat
+  WhatsApp `wa.me/573216981441` (el bot), web, descripción, horario L–S 9am–6pm,
+  domingos 13/20/27 dic 9am–12m (horario especial), logo rectangular como foto.
+  **Falta (el dueño):** verificar con un video en el local (sin eso no aparece en
+  Maps), subir el logo cuadrado (`exclusive-barber-logo-cuadrado.jpg` en el
+  Escritorio) en Fotos → Logotipo, foto de la fachada, servicios con precios.
+  Después de verificar: enlace de **Reservas** → `wa.me/573216981441`.
 - 🔜 Anticipo por Wompi para quien falta seguido.
 - 🔜 Dominio propio, más barberías.
 - ❌ **Coexistencia (app WhatsApp Business + bot en el mismo número)** — *descartada
@@ -180,6 +188,7 @@ frecuentes. Nunca escribe en la agenda. Permitido por la política de Meta de
 - [ ] **Borrar del Escritorio** `FLOW_PRIVATE_KEY.txt` y `FLOW_PRIVATE_KEY_una_linea.txt`.
 - [ ] **Llamar al banco** para que autorice los cobros recurrentes de Facebook/Meta en dólares, o agregar una segunda tarjeta de respaldo en Meta (los cobros automáticos fallan al primer intento cada mes).
 - [ ] Decirle a **Julián** que para entrar al panel web use **«Pedir el código por WhatsApp»**.
+- [ ] **Verificar el Perfil de Google** con el video desde el local, subir el logo cuadrado y una foto de la fachada.
 - [ ] Poner **`META_APP_SECRET`** en Railway (hoy la firma del webhook está apagada).
 - [ ] *(Opcional, sin prisa)* Sacar el RUT y **verificar el negocio en Meta** — destraba el formulario (error 139000) y da más cupo de mensajes.
 
