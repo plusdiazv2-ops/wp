@@ -135,7 +135,15 @@ frecuentes. Nunca escribe en la agenda. Permitido por la política de Meta de
 - 🔜 Pedir reseña en Google después del corte.
 - 🔜 Botón de reservar en el perfil de Google.
 - 🔜 Anticipo por Wompi para quien falta seguido.
-- 🔜 Dominio propio, coexistencia app + API, más barberías.
+- 🔜 Dominio propio, más barberías.
+- ❌ **Coexistencia (app WhatsApp Business + bot en el mismo número)** — *descartada
+  por ahora* (investigado el 8 dic 2026): el número tendría que estar primero en
+  la app (nuestro número vive solo en la API, y Meta no deja pasar a coexistencia
+  una cuenta creada desde una app de desarrollador), la conexión la hace un
+  Solution Partner / Tech Provider (pide verificar el negocio, o un proveedor
+  pagado), y habría días sin bot. ⚠️ **Nunca registrar el 321 698 1441 en un
+  celular: le quita el número al bot.** Alternativa: publicar estados desde otro
+  número de la barbería con el enlace `wa.me/573216981441`.
 
 ---
 
