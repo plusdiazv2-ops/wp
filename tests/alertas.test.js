@@ -72,6 +72,28 @@ describe('qué dice la alerta de un mensaje no entregado', () => {
     assert.match(alerta.texto, /sin número/);
   });
 
+  test('131047 (pasaron 24 horas) NO es alerta: es normal de WhatsApp', () => {
+    // Tal cual llegó el 8 de diciembre de 2026: el código del panel para Julián.
+    const fueraDeVentana = {
+      ...PAGO_FALLIDO,
+      recipient_id: '573002730493',
+      errors: [{ code: 131047, title: 'Re-engagement message' }],
+    };
+    assert.equal(alertaDeEntrega(fueraDeVentana), null);
+  });
+
+  test('cada código trae SU explicación: el del pago no se cuela en los demás', () => {
+    const noEntregable = alertaDeEntrega({ ...PAGO_FALLIDO, errors: [{ code: 131026, title: 'Message undeliverable' }] });
+
+    assert.match(noEntregable.texto, /no pudo entregarlo/);
+    assert.doesNotMatch(noEntregable.texto, /Facturación|PAGO/);
+  });
+
+  test('un código desconocido igual alerta, con un texto general', () => {
+    const raro = alertaDeEntrega({ ...PAGO_FALLIDO, errors: [{ code: 999999, title: 'Algo raro' }] });
+    assert.match(raro.texto, /poco común/);
+  });
+
   test('sin errores en el estado no se rompe', () => {
     const alerta = alertaDeEntrega({ id: 'x', status: 'failed' });
     assert.equal(alerta.clave, 'entrega_fallida_sin código');

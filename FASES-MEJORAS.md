@@ -3,7 +3,7 @@
 > Control de las mejoras del bot. **Se actualiza con cada cambio.**
 > Detalle técnico de cada cosa: `CLAUDE.md`. Historia completa: `git log`.
 >
-> Última actualización: **6 de noviembre de 2026**
+> Última actualización: **8 de diciembre de 2026**
 
 ## Resumen
 
@@ -30,6 +30,9 @@ Leyenda: ✅ hecho · ⏳ en curso o esperando algo · ⏸️ en pausa · 🔜 p
 | 4 nov | ✅ Resuelto: Meta bloqueaba las plantillas por un cobro fallido a la tarjeta (código 131042). Se pagó Exclusive y Alta Gama |
 | 4 nov | ✅ Barbero de prueba **encendido** para las pruebas |
 | 6 nov | ✅ Barbero de prueba **apagado**: los clientes ya no lo ven |
+| 8 dic | ✅ Revisión general: bot, vigilancia y recordatorios funcionando. Facturación al día ($0,14 acumulado) |
+| 8 dic | ✅ Alertas: el **131047** («pasaron 24 h») ya no alerta, era normal. Cada código trae su propia explicación |
+| 8 dic | ⚠️ La tarjeta sigue fallando al primer cobro de Meta (1 y 2 dic: Error, luego Pagado) |
 
 ---
 
@@ -161,6 +164,8 @@ frecuentes. Nunca escribe en la agenda. Permitido por la política de Meta de
 - [ ] Mirar el gasto en **Administrador de WhatsApp → Estadísticas** para decidir la Fase 2.
 - [ ] Poner **`FLOW_ID`** = `1493138499295579` en Railway.
 - [ ] **Borrar del Escritorio** `FLOW_PRIVATE_KEY.txt` y `FLOW_PRIVATE_KEY_una_linea.txt`.
+- [ ] **Llamar al banco** para que autorice los cobros recurrentes de Facebook/Meta en dólares, o agregar una segunda tarjeta de respaldo en Meta (los cobros automáticos fallan al primer intento cada mes).
+- [ ] Decirle a **Julián** que para entrar al panel web use **«Pedir el código por WhatsApp»**.
 - [ ] Poner **`META_APP_SECRET`** en Railway (hoy la firma del webhook está apagada).
 - [ ] *(Opcional, sin prisa)* Sacar el RUT y **verificar el negocio en Meta** — destraba el formulario (error 139000) y da más cupo de mensajes.
 
