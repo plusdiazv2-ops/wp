@@ -546,8 +546,13 @@ no: el dominio que cambió (agosto) y el cobro fallido de Meta (noviembre).
   este plan; sin dominio propio, Resend solo manda al dueño de la cuenta.
   El WhatsApp solo llega si ese número le escribió al bot en 24 horas.
   **Freno: la misma alerta, una vez cada 6 horas.**
-- **Webhook** — cada estado `failed` de Meta dispara una alerta (con el
-  código y qué hacer), salvo que el mensaje fallido sea una alerta.
+- **Webhook** — cada estado `failed` de Meta dispara una alerta con el código
+  y **su propia explicación** (`QUE_HACER` en `alertas.js`: 131042 = pago,
+  131026 = no entregable…), salvo que el mensaje fallido sea una alerta.
+  ⚠️ **El 131047 NO se alerta** (`CODIGOS_SIN_ALERTA`, dic 2026): es «pasaron
+  24 h», normal de WhatsApp. Casi siempre es el código del panel pedido por un
+  barbero que no le había escrito al bot; para eso está el botón «Pedir el
+  código por WhatsApp». Queda solo en los logs.
 - **`services/vigilancia.js`** — cada 15 min: número `CONNECTED`, alguna app
   suscrita al WABA, y que llegue algo al webhook (4 h de silencio de lunes a
   sábado, 10am–7pm, es alerta). Si no se pudo consultar a Meta, **no** alerta.
