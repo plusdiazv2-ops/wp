@@ -825,6 +825,15 @@ class MessageHandler {
       // no son una pregunta del cliente.
       const to = remitenteDe(message, senderInfo);
 
+      // Freno: 5 audios seguidos eran 5 respuestas iguales, y desde octubre
+      // de 2026 Meta cobra cada una. Una vez cada 2 minutos por cliente basta.
+      this.avisosSoloTexto ??= {};
+      if (Date.now() - (this.avisosSoloTexto[to] || 0) < 2 * 60 * 1000) {
+        await whatsappService.markAsRead(message.id);
+        return;
+      }
+      this.avisosSoloTexto[to] = Date.now();
+
       const hasActiveFlow =
         this.appointmentState[to] ||
         this.cancelState[to] ||
