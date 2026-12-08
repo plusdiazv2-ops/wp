@@ -42,6 +42,22 @@ class WhatsAppService {
     await sendToWhatsApp(data);
   }
 
+  /**
+   * Marca el mensaje como leído y muestra "escribiendo…" mientras el bot
+   * consulta la agenda. Se quita solo al responder (o a los 25 segundos).
+   * No es un mensaje: Meta no lo cobra.
+   */
+  async mostrarEscribiendo(messageId) {
+    const data = {
+      messaging_product: 'whatsapp',
+      status: 'read',
+      message_id: messageId,
+      typing_indicator: { type: 'text' },
+    };
+
+    await sendToWhatsApp(data);
+  }
+
   async sendInteractiveButtons(to, body, buttons) {
     const data = {
       messaging_product: 'whatsapp',

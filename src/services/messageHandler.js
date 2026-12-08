@@ -580,6 +580,13 @@ class MessageHandler {
   }
 
   async handleIncomingMessage(message, senderInfo) {
+    // "escribiendo…" mientras se consulta la agenda. Sin await: si Meta tarda
+    // o falla, el bot sigue igual. Las reacciones no llevan respuesta.
+    if (message?.id && message.type !== 'reaction' && message.type !== 'system') {
+      whatsappService.mostrarEscribiendo(message.id)
+        .catch(error => console.log('"Escribiendo…" no se pudo mostrar:', error?.message));
+    }
+
     try {
       this.anotarUsuario(remitenteDe(message, senderInfo), senderInfo);
       await this.procesarMensaje(message, senderInfo);
