@@ -310,6 +310,16 @@ Si a un barbero se le vacían los **siete** días, no hay ninguna fecha que most
 le avisa al cliente y se le devuelve a la lista de barberos. La búsqueda de fechas
 tiene un tope de 30 días por delante, o una semana vacía dejaría el bucle girando.
 
+**Detalles de diciembre 2026:**
+- **«Escribiendo…»**: al llegar un mensaje, `mostrarEscribiendo()` (status read +
+  `typing_indicator`). No es un mensaje, no se cobra; sin `await`, si falla el
+  bot responde igual.
+- **Audios, fotos, stickers**: el bot responde «solo puedo leer texto», pero
+  **una vez cada 2 minutos por cliente** (`avisosSoloTexto`). Las reacciones se ignoran.
+- **Ubicación**: el texto de contacto lleva un botón **«Cómo llegar»** (Google
+  Maps, mismas coordenadas del mapa) con `sendBotonEnlace()` (cta_url, texto del
+  botón ≤ 20 caracteres). Si Meta rechaza el botón, sale el texto solo.
+
 **Límite:** máximo 2 turnos por día por número de teléfono. Los números de los
 barberos (`adminPhones`) no tienen límite.
 

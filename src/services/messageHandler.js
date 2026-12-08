@@ -580,6 +580,13 @@ class MessageHandler {
   }
 
   async handleIncomingMessage(message, senderInfo) {
+    // "escribiendo…" mientras se consulta la agenda. Sin await: si Meta tarda
+    // o falla, el bot sigue igual. Las reacciones no llevan respuesta.
+    if (message?.id && message.type !== 'reaction' && message.type !== 'system') {
+      whatsappService.mostrarEscribiendo(message.id)
+        .catch(error => console.log('"Escribiendo…" no se pudo mostrar:', error?.message));
+    }
+
     try {
       this.anotarUsuario(remitenteDe(message, senderInfo), senderInfo);
       await this.procesarMensaje(message, senderInfo);
@@ -824,6 +831,15 @@ class MessageHandler {
       // Las reacciones y los avisos del sistema se ignoran a propósito:
       // no son una pregunta del cliente.
       const to = remitenteDe(message, senderInfo);
+
+      // Freno: 5 audios seguidos eran 5 respuestas iguales, y desde octubre
+      // de 2026 Meta cobra cada una. Una vez cada 2 minutos por cliente basta.
+      this.avisosSoloTexto ??= {};
+      if (Date.now() - (this.avisosSoloTexto[to] || 0) < 2 * 60 * 1000) {
+        await whatsappService.markAsRead(message.id);
+        return;
+      }
+      this.avisosSoloTexto[to] = Date.now();
 
       const hasActiveFlow =
         this.appointmentState[to] ||
@@ -1884,16 +1900,28 @@ ${disponibles.length + 1}. ⬅️ Volver`,
       'Glorieta del Barrio San Sebastián, Manizales, Caldas'
     );
 
-    await whatsappService.sendMessage(
-      to,
-      `📍 Exclusive Barber 💈
+    const contacto = `📍 Exclusive Barber 💈
 Glorieta del Barrio San Sebastián
 Manizales, Caldas
 
 📞 Contacto: +57 3146926477
 
-Si necesitas ayuda con tu turno, puedes escribirnos o llamarnos.`
-    );
+Si necesitas ayuda con tu turno, puedes escribirnos o llamarnos.`;
+
+    // Mismo texto, con un botón que abre Google Maps con la ruta hasta las
+    // mismas coordenadas del mapa de arriba (dic 2026). Si Meta rechazara
+    // el botón, sale el texto solo, como siempre.
+    try {
+      await whatsappService.sendBotonEnlace(
+        to,
+        contacto,
+        'Cómo llegar',
+        'https://www.google.com/maps/dir/?api=1&destination=5.087832111878063,-75.48875195270072'
+      );
+    } catch (error) {
+      console.error('Botón "Cómo llegar" rechazado, se manda el texto solo:', error?.message);
+      await whatsappService.sendMessage(to, contacto);
+    }
   }
 
   async sendReminder(to, name, barber, date, time) {

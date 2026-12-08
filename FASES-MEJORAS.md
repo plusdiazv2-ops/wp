@@ -33,6 +33,11 @@ Leyenda: ✅ hecho · ⏳ en curso o esperando algo · ⏸️ en pausa · 🔜 p
 | 8 dic | ✅ Revisión general: bot, vigilancia y recordatorios funcionando. Facturación al día ($0,14 acumulado) |
 | 8 dic | ✅ Alertas: el **131047** («pasaron 24 h») ya no alerta, era normal. Cada código trae su propia explicación |
 | 8 dic | ⚠️ La tarjeta sigue fallando al primer cobro de Meta (1 y 2 dic: Error, luego Pagado) |
+| 8 dic | 🔎 Investigación de novedades: Meta **sube las tarifas de Colombia el 1 ene 2027** (US$0,0008 → 0,002 por recordatorio, aviso y respuesta; siguen 1.000 respuestas gratis/mes). Usuarios de WhatsApp en pausa desde oct. Límite sin verificar: 250 clientes/día (alcanza) |
+| 8 dic | ✅ **«Escribiendo…»** mientras el bot consulta la agenda |
+| 8 dic | ✅ Freno a la respuesta de audios/fotos: una vez cada 2 min por cliente (el texto ya existía) |
+| 8 dic | ✅ Botón **«Cómo llegar»** (Google Maps) en Ubicación |
+| 8 dic | ❌ Botón «Añadir al calendario» en la confirmación — *descartado*: con el recordatorio basta |
 
 ---
 
@@ -126,6 +131,7 @@ frecuentes. Nunca escribe en la agenda. Permitido por la política de Meta de
 - ⏳ Plantilla de marketing **`promo_turnos_semana`** — creada el 4 nov, en revisión de Meta.
   Para enviarla falta la lista de clientes (descargar la pestaña `barber` en .csv).
   Enviar en grupos pequeños y cuidar la calidad del número.
+- 🔜 **Lista de espera** cuando un día está lleno (sin depender del formulario bloqueado).
 - 🔜 Pedir reseña en Google después del corte.
 - 🔜 Botón de reservar en el perfil de Google.
 - 🔜 Anticipo por Wompi para quien falta seguido.

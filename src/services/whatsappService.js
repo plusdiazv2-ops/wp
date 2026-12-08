@@ -42,6 +42,44 @@ class WhatsAppService {
     await sendToWhatsApp(data);
   }
 
+  /**
+   * Marca el mensaje como leído y muestra "escribiendo…" mientras el bot
+   * consulta la agenda. Se quita solo al responder (o a los 25 segundos).
+   * No es un mensaje: Meta no lo cobra.
+   */
+  async mostrarEscribiendo(messageId) {
+    const data = {
+      messaging_product: 'whatsapp',
+      status: 'read',
+      message_id: messageId,
+      typing_indicator: { type: 'text' },
+    };
+
+    await sendToWhatsApp(data);
+  }
+
+  /**
+   * Mensaje con un botón que abre un enlace (cta_url). Meta limita el texto
+   * del botón a 20 caracteres.
+   */
+  async sendBotonEnlace(to, body, textoBoton, url) {
+    const data = {
+      messaging_product: 'whatsapp',
+      to,
+      type: 'interactive',
+      interactive: {
+        type: 'cta_url',
+        body: { text: body },
+        action: {
+          name: 'cta_url',
+          parameters: { display_text: textoBoton, url },
+        },
+      },
+    };
+
+    return sendToWhatsApp(data);
+  }
+
   async sendInteractiveButtons(to, body, buttons) {
     const data = {
       messaging_product: 'whatsapp',
