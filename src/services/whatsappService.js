@@ -58,6 +58,28 @@ class WhatsAppService {
     await sendToWhatsApp(data);
   }
 
+  /**
+   * Mensaje con un botón que abre un enlace (cta_url). Meta limita el texto
+   * del botón a 20 caracteres.
+   */
+  async sendBotonEnlace(to, body, textoBoton, url) {
+    const data = {
+      messaging_product: 'whatsapp',
+      to,
+      type: 'interactive',
+      interactive: {
+        type: 'cta_url',
+        body: { text: body },
+        action: {
+          name: 'cta_url',
+          parameters: { display_text: textoBoton, url },
+        },
+      },
+    };
+
+    return sendToWhatsApp(data);
+  }
+
   async sendInteractiveButtons(to, body, buttons) {
     const data = {
       messaging_product: 'whatsapp',

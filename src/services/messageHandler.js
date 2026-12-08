@@ -1900,16 +1900,28 @@ ${disponibles.length + 1}. ⬅️ Volver`,
       'Glorieta del Barrio San Sebastián, Manizales, Caldas'
     );
 
-    await whatsappService.sendMessage(
-      to,
-      `📍 Exclusive Barber 💈
+    const contacto = `📍 Exclusive Barber 💈
 Glorieta del Barrio San Sebastián
 Manizales, Caldas
 
 📞 Contacto: +57 3146926477
 
-Si necesitas ayuda con tu turno, puedes escribirnos o llamarnos.`
-    );
+Si necesitas ayuda con tu turno, puedes escribirnos o llamarnos.`;
+
+    // Mismo texto, con un botón que abre Google Maps con la ruta hasta las
+    // mismas coordenadas del mapa de arriba (dic 2026). Si Meta rechazara
+    // el botón, sale el texto solo, como siempre.
+    try {
+      await whatsappService.sendBotonEnlace(
+        to,
+        contacto,
+        'Cómo llegar',
+        'https://www.google.com/maps/dir/?api=1&destination=5.087832111878063,-75.48875195270072'
+      );
+    } catch (error) {
+      console.error('Botón "Cómo llegar" rechazado, se manda el texto solo:', error?.message);
+      await whatsappService.sendMessage(to, contacto);
+    }
   }
 
   async sendReminder(to, name, barber, date, time) {
